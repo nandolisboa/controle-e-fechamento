@@ -3,11 +3,10 @@ import {
   formatKg,
   formatNumber,
   getArameMetrics,
-  type InventoryItem,
 } from '../types/inventory';
 
 interface SummaryStripProps {
-  items: InventoryItem[];
+  items: any[];
 }
 
 export function SummaryStrip({ items }: SummaryStripProps) {
