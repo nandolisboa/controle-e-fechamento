@@ -2,7 +2,6 @@ name: Publicar no GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:
 permissions:
   contents: read
   pages: write
@@ -18,8 +17,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Aplicar fonte WhatsApp sanitizada
+        run: python3 scripts/prepare-whatsapp-update.py
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
+      - name: Verificar TypeScript
+        run: npm run lint
       - name: Compilar aplicativo
         run: npm run build
       - uses: actions/configure-pages@v5
