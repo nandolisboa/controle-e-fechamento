@@ -1,0 +1,27 @@
+name: Validate WhatsApp source update
+on:
+  push:
+    branches: [whatsapp-update-2026-11-28]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Apply sanitized WhatsApp source bundle
+        run: python3 scripts/prepare-whatsapp-update.py
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript check
+        run: npm run lint
+      - name: Production build
+        run: npm run build
