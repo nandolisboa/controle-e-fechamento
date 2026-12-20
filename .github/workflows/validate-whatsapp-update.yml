@@ -1,8 +1,7 @@
 name: Validate WhatsApp source update
 on:
   push:
-    branches: [whatsapp-update-2026-11-28]
-  workflow_dispatch:
+    branches: [whatsapp-update-2026-11-28, estoque-visual-conservador-20261220]
   pull_request:
     branches: [main]
 permissions:
