@@ -6,11 +6,7 @@ import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = ROOT / 'whatsapp-source-sanitized.zip'
-PRESERVED = {
-    'src/components/EstriboSummaryByMedida.tsx',
-    'src/components/SummaryStrip.tsx',
-    'src/lib/localTestStore.ts',
-}
+PRESERVED: set[str] = set()
 PROTECTED = {'firebase-applet-config.json', 'firestore.rules', 'vite.config.ts'}
 if not BUNDLE.is_file():
     raise SystemExit(f'Missing source bundle: {BUNDLE}')
